@@ -114,4 +114,4 @@ In the next article, we'll explore ArgoCD. I started my GitOps learning journey 
 
 As always, let's finish with some music. I'm a big fan of Shoegaze, and even though it was popular in the 80s and 90s, it never actually went away. I've been listening to [They Are Gutting a Body of Water](https://theyareguttingabodyofwater.bandcamp.com/) a lot lately. Someone said they are "the most important band in modern shoegaze". It may be true.
 
-{% include youtube.html id="v=aCTbA700hCE" %}
+{% include youtube.html id="aCTbA700hCE" %}
