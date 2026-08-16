@@ -78,4 +78,40 @@ With GitOps, the model is reversed.
 ![Pull model](../assets/images/pull-model.png)
 
 
-The controller runs inside—or has access from within—the environment and **pulls** the desired configuration from Git. It then continuously reconciles the cluster with that configuration.
+The controller runs inside — or has access from within — the environment and **pulls** the desired configuration from Git. It then continuously reconciles the cluster with that configuration.
+
+## The advantages of the pull model
+
+The pull model provides several important benefits.
+
+**Security:** CI/CD systems don't necessarily need direct administrative credentials to the cluster. The GitOps controller can be the component responsible for cluster access.
+
+**Auditability:** Changes to production are represented as Git commits and pull requests rather than being hidden inside pipeline executions or manual commands.
+
+**Consistency:** The same declarative configuration can be used to reproduce environments and avoid configuration differences between clusters.
+
+**Drift detection:** The system doesn't stop after deployment. It continuously checks whether the actual environment still matches the desired state.
+
+**Rollback:** Reverting a Git commit can return the environment to a previous declared state.
+
+**Separation of concerns:** CI can build and test an application, while the GitOps controller is responsible for deploying and maintaining the desired state.
+
+## From deployment to continuous reconciliation
+
+The biggest conceptual change is that GitOps turns deployment from a **one-time action** into a **continuous process**.
+
+A traditional deployment is a one-time action: you build, test, and deploy an application, and then you hope that it continues to run as expected.
+
+In GitOps, the deployment is a continuous process: the system is always checking whether the actual state matches the desired state, and if it doesn't, it takes action to correct it. This means that you can be confident that your system is always in the desired state.
+
+That shift — from **pushing changes** to **continuously reconciling desired state** — is at the heart of GitOps.
+
+## Conclusion
+
+We can now say that mostly everything can be represented as code, and if it can be represented as code, it can take advantage of the benefits of version control. Add to this mix an agent that's continuously observing the Git repository and the Kubernetes cluster, to make sure everything is in sync. This is GitOps in a nutshell. It's a jump forward in the way we manage infrastructure and applications. It guarantees less headaches, and less worries about the state of the system. GitOps is the way to go. Don't touch the cluster directly, let the GitOps controller do it for you, and be happy.
+
+In the next article, we'll explore ArgoCD. I started my GitOps learning journey with FluxCD, and I still love it. The circumstances, however, made me switch to ArgoCD, and I must say that it's been a joyful ride up until now.
+
+As always, let's finish with some music. I'm a big fan of Shoegaze, and even though it was popular in the 80s and 90s, it never actually went away. I've been listening to [They Are Gutting a Body of Water](https://theyareguttingabodyofwater.bandcamp.com/) a lot lately. Someone said they are "the most important band in modern shoegaze". It may be true.
+
+{% include youtube.html id="v=aCTbA700hCE" %}
