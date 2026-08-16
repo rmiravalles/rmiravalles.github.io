@@ -66,12 +66,16 @@ This means that GitOps can also detect and recover from configuration drift. If 
 
 In a traditional **push model**, a CI/CD pipeline typically performs the deployment by pushing changes directly to the cluster. The pipeline is responsible for building, testing, and deploying the application.
 
+
 ![Push model](../assets/images/push-model.png)
+
 
 The deployment system needs credentials and network access to the cluster. The pipeline actively **pushes** changes into the environment.
 
 With GitOps, the model is reversed.
 
+
 ![Pull model](../assets/images/pull-model.png)
+
 
 The controller runs inside—or has access from within—the environment and **pulls** the desired configuration from Git. It then continuously reconciles the cluster with that configuration.
