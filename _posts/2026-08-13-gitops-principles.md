@@ -10,10 +10,11 @@ tags: [kubernetes, gitops, devops]
 - [GitOps Principles](#gitops-principles)
   - [Table of Contents](#table-of-contents)
   - [What is GitOps?](#what-is-gitops)
-  - [1. The entire system is described declaratively](#1-the-entire-system-is-described-declaratively)
-  - [2. The desired state of the system is versioned and stored in Git](#2-the-desired-state-of-the-system-is-versioned-and-stored-in-git)
-  - [3. Approved changes to the desired state are automatically applied to the system](#3-approved-changes-to-the-desired-state-are-automatically-applied-to-the-system)
-  - [4. Software agents continuously reconcile the actual state of the system](#4-software-agents-continuously-reconcile-the-actual-state-of-the-system)
+  - [The four principles of GitOps](#the-four-principles-of-gitops)
+    - [1. The entire system is described declaratively](#1-the-entire-system-is-described-declaratively)
+    - [2. The desired state of the system is versioned and stored in Git](#2-the-desired-state-of-the-system-is-versioned-and-stored-in-git)
+    - [3. Approved changes to the desired state are automatically applied to the system](#3-approved-changes-to-the-desired-state-are-automatically-applied-to-the-system)
+    - [4. Software agents continuously reconcile the actual state of the system](#4-software-agents-continuously-reconcile-the-actual-state-of-the-system)
   - [GitOps vs. the traditional push model](#gitops-vs-the-traditional-push-model)
   - [The advantages of the pull model](#the-advantages-of-the-pull-model)
   - [From deployment to continuous reconciliation](#from-deployment-to-continuous-reconciliation)
@@ -35,6 +36,10 @@ GitOps is a way of managing infrastructure and applications by treating **Git as
 
 The term "GitOps" was coined by Alexis Richardson, the co-founder of Weaveworks in 2017, and it has since become a popular approach to managing infrastructure and applications. GitOps can be considered as a natural evolution of the DevOps approach, which emphasizes collaboration, automation, and continuous delivery.
 
+> It's important to emphasize that GitOps **IS NOT** a replacement for DevOps. GitOps is an enhanced way to implement DevOps practices, and it can be used in conjunction with other DevOps tools and practices. Moreover, as DevOps is not a tool or a technology, GitOps is not a tool or a technology either.
+
+## The four principles of GitOps
+
 The GitOps approach to manage infrastructure is commonly described through four core principles, which are:
 
 1. **The entire system is described declaratively**
@@ -44,7 +49,7 @@ The GitOps approach to manage infrastructure is commonly described through four 
 
 Let's take a closer look at each of these principles.
 
-## 1. The entire system is described declaratively
+### 1. The entire system is described declaratively
 
 Everything required to run the system is described declaratively: applications, infrastructure, configuration, policies, and dependencies. A declarative configuration describes what the desired end state should be, rather than describing the individual steps needed to get there.
 
@@ -54,7 +59,7 @@ In Kubernetes, an imperative approach would be to run a series of `kubectl` comm
 
 This is important because it allows for a more predictable and reproducible system. If you have a declarative configuration, you can easily recreate the system from scratch, or roll back to a previous state if something goes wrong.
 
-## 2. The desired state of the system is versioned and stored in Git
+### 2. The desired state of the system is versioned and stored in Git
 
 The declarative configuration is stored in a version-control system such as Git. Every change therefore has a history: **who changed it, what changed, and when**.
 
@@ -62,13 +67,13 @@ This gives GitOps an important advantage over manually managed environments. A c
 
 Git also provides a natural audit trail and makes it possible to roll back to a previous stable state.
 
-## 3. Approved changes to the desired state are automatically applied to the system
+### 3. Approved changes to the desired state are automatically applied to the system
 
 Once a change is merged into Git, automation takes care of applying it to the environment.
 
 This is where GitOps differs significantly from a traditional deployment process. Instead of an operator or CI pipeline directly modifying the cluster, a GitOps controller continuously observes Git and the cluster and works to make the actual state match the desired state. One such controller is [ArgoCD](https://argo-cd.readthedocs.io/en/stable/), and we'll be exploring it in more detail in future articles.
 
-## 4. Software agents continuously reconcile the actual state of the system
+### 4. Software agents continuously reconcile the actual state of the system
 
 GitOps is not simply "deploying from Git." A key principle is **continuous reconciliation**.
 
