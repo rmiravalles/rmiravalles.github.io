@@ -5,6 +5,20 @@ tags: [kubernetes, gitops, devops]
 ---
 # GitOps Principles
 
+## Table of Contents
+
+- [GitOps Principles](#gitops-principles)
+  - [Table of Contents](#table-of-contents)
+  - [What is GitOps?](#what-is-gitops)
+  - [1. The entire system is described declaratively](#1-the-entire-system-is-described-declaratively)
+  - [2. The desired state of the system is versioned and stored in Git](#2-the-desired-state-of-the-system-is-versioned-and-stored-in-git)
+  - [3. Approved changes to the desired state are automatically applied to the system](#3-approved-changes-to-the-desired-state-are-automatically-applied-to-the-system)
+  - [4. Software agents continuously reconcile the actual state of the system](#4-software-agents-continuously-reconcile-the-actual-state-of-the-system)
+  - [GitOps vs. the traditional push model](#gitops-vs-the-traditional-push-model)
+  - [The advantages of the pull model](#the-advantages-of-the-pull-model)
+  - [From deployment to continuous reconciliation](#from-deployment-to-continuous-reconciliation)
+  - [Conclusion](#conclusion)
+
 Hello again! Long time no see!
 
 We were all very much looking forward to watch the eclipse yesterday, but unfortunately the weather didn't cooperate. We had beautiful sunny weather in the morning, but by the time of the eclipse, clouds had rolled in and we couldn't see anything. It was a bit disappointing, but in the end we had a great time together.
@@ -18,6 +32,8 @@ There's already a lot of content written about GitOps. Maybe this one won't add 
 ## What is GitOps?
 
 GitOps is a way of managing infrastructure and applications by treating **Git as the single source of truth**. This means that the desired state of your infrastructure and applications is defined in Git, rather than being defined by whatever happens to be running in the Kubernetes cluster. If your infrastructure definition is stored in Git, you can easily track changes, roll back to previous versions, and collaborate with others. This is a huge improvement over the traditional way of managing infrastructure, where changes are made directly in the cluster and can be difficult to track and manage. If you need to perform any changes to the infrastructure, you make these changes declaratively in your manifests and store them in Git, and then the GitOps tool will automatically apply those changes to the cluster. Ideally, you'll never change anything directly in the cluster. If it should happen, the GitOps tool will detect the change and revert it back to the desired state defined in Git.
+
+The term "GitOps" was coined by Alexis Richardson, the co-founder of Weaveworks in 2017, and it has since become a popular approach to managing infrastructure and applications. GitOps can be considered as a natural evolution of the DevOps approach, which emphasizes collaboration, automation, and continuous delivery.
 
 The GitOps approach to manage infrastructure is commonly described through four core principles, which are:
 
@@ -35,6 +51,8 @@ Everything required to run the system is described declaratively: applications, 
 This differs from the imperative approach, where you define a series of commands to be executed in order to reach the desired state. In a declarative approach, you simply define the desired state, and the system takes care of figuring out how to achieve that state.
 
 In Kubernetes, an imperative approach would be to run a series of `kubectl` commands to create resources. In a declarative approach, you would define the desired state of the resources in YAML manifest files, and then apply those manifests to the cluster. If you wanted to change the configuration, you would simply update the manifests and apply them again. The Kubernetes controllers would figure out how to make the current state match the desired state described in the manifests.
+
+This is important because it allows for a more predictable and reproducible system. If you have a declarative configuration, you can easily recreate the system from scratch, or roll back to a previous state if something goes wrong.
 
 ## 2. The desired state of the system is versioned and stored in Git
 
@@ -64,7 +82,7 @@ This means that GitOps can also detect and recover from configuration drift. If 
 
 ## GitOps vs. the traditional push model
 
-In a traditional **push model**, a CI/CD pipeline typically performs the deployment by pushing changes directly to the cluster. The pipeline is responsible for building, testing, and deploying the application.
+In a traditional **push model**, a CI/CD pipeline typically performs the deployment by pushing changes directly to the cluster. The pipeline is responsible for building, testing, and, finally, deploying the application to the cluster.
 
 
 ![Push model](../assets/images/push-model.png)
@@ -112,6 +130,6 @@ We can now say that mostly everything can be represented as code, and if it can 
 
 In the next article, we'll explore ArgoCD. I started my GitOps learning journey with FluxCD, and I still love it. The circumstances, however, made me switch to ArgoCD, and I must say that it's been a joyful ride up until now.
 
-As always, let's finish with some music. I'm a big fan of Shoegaze, and even though it was popular in the 80s and 90s, it never actually went away. I've been listening to [They Are Gutting a Body of Water](https://theyareguttingabodyofwater.bandcamp.com/) a lot lately. Someone said they are "the most important band in modern shoegaze". It may be true.
+As always, let's finish with some music. I'm a big fan of Shoegaze, and even though it was popular in the 80s and 90s, it never actually went away. I've been listening to [They Are Gutting a Body of Water](https://theyareguttingabodyofwater.bandcamp.com/) a lot lately. Someone said they are "the most important band in modern Shoegaze". It may be true.
 
 {% include youtube.html id="aCTbA700hCE" %}
