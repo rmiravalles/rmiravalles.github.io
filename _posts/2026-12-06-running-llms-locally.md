@@ -1,10 +1,8 @@
 ---
 layout: post
-title: "Working with LLMs Locally: A Practical Guide to Ollama"
+title: "Working with LLMs Locally: My first steps with Ollama"
 tags: [llm, ai, ollama, privacy, devops]
 ---
-
-# Working with LLMs Locally: My first steps with Ollama
 
 Hello!
 
